@@ -880,11 +880,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794923376,
-        "narHash": "sha256-rf98OJfMdzPe4Cy4YNoeDq7rAmPn2jbWyKBQd75ShWE=",
+        "lastModified": 1795185020,
+        "narHash": "sha256-K2mXvp1ahaxaaBT0f55MJw/YQ8L6u4v+h/4dxsHZQn4=",
         "ref": "master",
-        "rev": "d301716b48feddf73b94be3be1627936603af10e",
-        "revCount": 23,
+        "rev": "0aa9c9005de4146b06c8e6e9fb26cbab5baf51cf",
+        "revCount": 28,
         "type": "git",
         "url": "ssh://git@github.com/alexdr3437/receipt-ingest.git"
       },
