@@ -1086,11 +1086,11 @@
         "zephyr-nix": "zephyr-nix"
       },
       "locked": {
-        "lastModified": 1794606023,
-        "narHash": "sha256-lri48FxTay033AI1yYGCnFpVcdWSK/fTmOk6CcvHbJs=",
+        "lastModified": 1796931084,
+        "narHash": "sha256-tEb6ykul5Yeh9pKCmVYbXWaLq51sG7Px7ccmyKG6BkU=",
         "ref": "dev",
-        "rev": "94586685f26a9d576e189e627a89b9aba8164bdb",
-        "revCount": 1318,
+        "rev": "a7c4cc43d84fb643acd53a4ec40cb3991e3f1f26",
+        "revCount": 1416,
         "submodules": true,
         "type": "git",
         "url": "ssh://git@github.com/Mesomat-Inc/tires-firmware-rs.git"
