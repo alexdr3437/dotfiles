@@ -43,6 +43,12 @@
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
 
+    # Actual Budget source (my fork), built in overlays.nix
+    actual-src = {
+      url = "git+ssh://git@github.com/alexdr3437/actual.git?ref=custom";
+      flake = false;
+    };
+
     # Zellij source, built in home/terminal.nix
     zellij-src = {
       url = "github:zellij-org/zellij";
@@ -87,11 +93,7 @@
 
           {
             nixpkgs.overlays = [
-              (final: prev: {
-                zed-editor = nixpkgs-unstable.legacyPackages.${prev.stdenv.hostPlatform.system}.zed-editor;
-                # Actual Budget server (services.actual, modules/apps.nix): stable lags several releases
-                actual-server = nixpkgs-unstable.legacyPackages.${prev.stdenv.hostPlatform.system}.actual-server;
-              })
+              (import ./overlays.nix { inherit inputs nixpkgs-unstable; })
             ];
 
             home-manager.useGlobalPkgs = true;
@@ -120,11 +122,7 @@
 
           {
             nixpkgs.overlays = [
-              (final: prev: {
-                zed-editor = nixpkgs-unstable.legacyPackages.${prev.stdenv.hostPlatform.system}.zed-editor;
-                # Actual Budget server (services.actual, modules/apps.nix): stable lags several releases
-                actual-server = nixpkgs-unstable.legacyPackages.${prev.stdenv.hostPlatform.system}.actual-server;
-              })
+              (import ./overlays.nix { inherit inputs nixpkgs-unstable; })
             ];
 
             home-manager.useGlobalPkgs = true;
