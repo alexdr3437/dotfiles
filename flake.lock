@@ -3,11 +3,11 @@
     "actual-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1795635356,
-        "narHash": "sha256-/yVjhRu5iLRFUbRdNycWEdNq1LQS7r2FQNiYgAACJLg=",
+        "lastModified": 1796947189,
+        "narHash": "sha256-ipsNKLjd0NL37r1s3XtXh3zYlSYm1hch5Y9VLtS7oSc=",
         "ref": "custom",
-        "rev": "50f3cd0c43cf728ea6d3902bc0b71db97b7cd237",
-        "revCount": 5063,
+        "rev": "268c5e38ebf31a09d1252403218f48bd96b7fdd5",
+        "revCount": 5070,
         "type": "git",
         "url": "ssh://git@github.com/alexdr3437/actual.git"
       },
@@ -897,11 +897,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795185020,
-        "narHash": "sha256-K2mXvp1ahaxaaBT0f55MJw/YQ8L6u4v+h/4dxsHZQn4=",
+        "lastModified": 1796943795,
+        "narHash": "sha256-S3yZc7ukbXS82mWa9cDFnGV+CPEEQHpZ07urhg3qG38=",
         "ref": "master",
-        "rev": "0aa9c9005de4146b06c8e6e9fb26cbab5baf51cf",
-        "revCount": 28,
+        "rev": "e408d0fe4a31395391916f9ca0d47297785f3d33",
+        "revCount": 32,
         "type": "git",
         "url": "ssh://git@github.com/alexdr3437/receipt-ingest.git"
       },
