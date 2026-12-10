@@ -35,6 +35,8 @@
 
     package = config.boot.kernelPackages.nvidiaPackages.mkDriver {
       version = "610.57.04";
+      # Ubuntu 610.57.04-0ubuntu4: detect Linux 7.3's dmem cgroup API.
+      patchesOpen = [ ./nvidia-610-linux-7.3.patch ];
       sha256_64bit = "sha256-suk1xmuDuwDAyFe8jg7g/VLekoa0DJzB7sKafOfrEW0=";
       sha256_aarch64 = "sha256-QCefrMBCmpOwuOyXv1k5Gj0iB2CYlPgnG3JToUw/j54=";
       openSha256 = "sha256-rQHOOOY4KL92Ww3KDwh+j4eGU7oNAH8LutZC5wmFnPo=";

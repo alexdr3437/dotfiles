@@ -32,8 +32,7 @@
     settings.port = 5006;
   };
 
-  # nvidia 610.57.04 does not build on 7.3 (dmem_cgroup_register_region API change)
-  boot.kernelPackages = pkgs.linuxPackages_7_2;
+  boot.kernelPackages = pkgs.linuxPackages_7_3;
 
   nix.gc = {
     automatic = true;
