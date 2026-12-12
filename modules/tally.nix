@@ -16,7 +16,7 @@ in
   };
   users.groups.tally = { };
 
-  # Served at https://tally.home by home-dns.nix. Not backed up yet: Actual is still the
+  # Served at https://tally.home by home-dns.nix, backed up by tally-backup.nix. Actual is still the
   # budget of record
   systemd.services.tally = {
     description = "tally, the personal finance app";

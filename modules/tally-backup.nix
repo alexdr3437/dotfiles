@@ -1,0 +1,61 @@
+{ pkgs, ... }:
+let
+  dataDir = "/var/lib/tally";
+  # A consistent copy of the database, taken while tally keeps running
+  snapshotDir = "/var/backup/tally";
+  sqlite = "${pkgs.sqlite}/bin/sqlite3";
+in
+{
+  # The ssh host alias (actual-backup-linode) comes from actual-backup.nix.
+  # Before the first run, as root on this host:
+  #   install -m 0600 /dev/null /etc/restic/tally-password && $EDITOR /etc/restic/tally-password
+  services.restic.backups.tally = {
+    initialize = true;
+    repository = "sftp:actual-backup-linode:/srv/restic/tally";
+    passwordFile = "/etc/restic/tally-password";
+
+    # The snapshot, and the receipt PDFs beside the live database (receipts/<hash>.pdf
+    # never change once written, so copying them live is safe). The live database and
+    # its WAL files are left out: copying them mid-write can give a broken copy.
+    paths = [
+      snapshotDir
+      dataDir
+    ];
+    exclude = [
+      "${dataDir}/tally.db"
+      "${dataDir}/tally.db-wal"
+      "${dataDir}/tally.db-shm"
+    ];
+
+    # SQLite's online backup, then a check that the copy reads back whole
+    backupPrepareCommand = ''
+      set -eu
+      install -d -m 0700 ${snapshotDir}
+      rm -f ${snapshotDir}/tally.db
+      ${sqlite} ${dataDir}/tally.db ".backup '${snapshotDir}/tally.db'"
+      result=$(${sqlite} ${snapshotDir}/tally.db "PRAGMA integrity_check")
+      if [ "$result" != "ok" ]; then
+        echo "tally backup: the snapshot failed its integrity check: $result" >&2
+        exit 1
+      fi
+    '';
+    backupCleanupCommand = "rm -f ${snapshotDir}/tally.db";
+
+    extraBackupArgs = [ "--tag tally" ];
+
+    pruneOpts = [
+      "--keep-daily 7"
+      "--keep-weekly 5"
+      "--keep-monthly 12"
+    ];
+    runCheck = true;
+    checkOpts = [ "--read-data-subset=5%" ];
+
+    timerConfig = {
+      # After Actual's (03:00 + up to 30 min), so the two don't share the link
+      OnCalendar = "04:00";
+      Persistent = true;
+      RandomizedDelaySec = "30m";
+    };
+  };
+}

@@ -25,6 +25,7 @@
     ../../modules/syncthing.nix
     ../../modules/receipt-ingest.nix
     ../../modules/tally.nix
+    ../../modules/tally-backup.nix
   ];
 
   # Actual Budget server: backed up by actual-backup.nix, served through home-dns.nix

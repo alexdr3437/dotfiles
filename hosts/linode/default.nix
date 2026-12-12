@@ -47,6 +47,7 @@
 
   systemd.tmpfiles.rules = [
     "d /srv/restic/actual 0700 restic restic -"
+    "d /srv/restic/tally 0700 restic restic -"
   ];
 
   networking.firewall = {
