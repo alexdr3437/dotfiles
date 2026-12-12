@@ -61,6 +61,12 @@
       inputs.home-manager.follows = "home-manager";
     };
 
+    # tally (modules/tally.nix): the Rust rewrite of Actual
+    tally = {
+      url = "git+ssh://git@github.com/alexdr3437/tally.git?ref=master";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
+
     # receipt-ingest (modules/receipt-ingest.nix)
     receipt-ingest = {
       url = "git+ssh://git@github.com/alexdr3437/receipt-ingest.git?ref=master";

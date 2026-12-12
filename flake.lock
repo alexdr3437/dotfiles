@@ -927,6 +927,7 @@
         "nixpkgs-unstable": "nixpkgs-unstable",
         "nixvim": "nixvim",
         "receipt-ingest": "receipt-ingest",
+        "tally": "tally",
         "tires-firmware": "tires-firmware",
         "waybar": "waybar",
         "zellij-agent": "zellij-agent",
@@ -1074,6 +1075,27 @@
         "owner": "nix-systems",
         "repo": "default",
         "type": "github"
+      }
+    },
+    "tally": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs-unstable"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797100893,
+        "narHash": "sha256-eYm92phiKe2niwqtAjNw2m93lamK8z8nV+VlLCR0+m4=",
+        "ref": "master",
+        "rev": "800a380a455afe635767b7fae14349f3f0430bd3",
+        "revCount": 132,
+        "type": "git",
+        "url": "ssh://git@github.com/alexdr3437/tally.git"
+      },
+      "original": {
+        "ref": "master",
+        "type": "git",
+        "url": "ssh://git@github.com/alexdr3437/tally.git"
       }
     },
     "tires-firmware": {
