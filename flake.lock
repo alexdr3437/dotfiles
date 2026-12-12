@@ -890,27 +890,6 @@
         "type": "github"
       }
     },
-    "receipt-ingest": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs-unstable"
-        ]
-      },
-      "locked": {
-        "lastModified": 1796943795,
-        "narHash": "sha256-S3yZc7ukbXS82mWa9cDFnGV+CPEEQHpZ07urhg3qG38=",
-        "ref": "master",
-        "rev": "e408d0fe4a31395391916f9ca0d47297785f3d33",
-        "revCount": 32,
-        "type": "git",
-        "url": "ssh://git@github.com/alexdr3437/receipt-ingest.git"
-      },
-      "original": {
-        "ref": "master",
-        "type": "git",
-        "url": "ssh://git@github.com/alexdr3437/receipt-ingest.git"
-      }
-    },
     "root": {
       "inputs": {
         "actual-src": "actual-src",
@@ -926,7 +905,6 @@
         "nixpkgs": "nixpkgs_7",
         "nixpkgs-unstable": "nixpkgs-unstable",
         "nixvim": "nixvim",
-        "receipt-ingest": "receipt-ingest",
         "tally": "tally",
         "tires-firmware": "tires-firmware",
         "waybar": "waybar",

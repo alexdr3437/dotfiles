@@ -21,7 +21,8 @@ in
       folders.receipts = {
         id = receiptsFolderId;
         label = "Receipts";
-        path = "/home/alex/receipts";
+        # read by tally (modules/tally.nix); /home/alex/receipts stays as the archive of receipt-ingest
+        path = "/srv/receipts";
         type = "sendreceive";
         devices = [ "receipts-source" ];
       };

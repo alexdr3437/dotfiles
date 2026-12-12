@@ -2,6 +2,8 @@
 let
   package = inputs.tally.packages.${pkgs.stdenv.hostPlatform.system}.default;
   dataDir = "/var/lib/tally";
+  # Syncthing (modules/syncthing.nix) puts new scans here; tally takes in Scanned Document*.pdf
+  inbox = "/srv/receipts";
 in
 {
   # The CLI. sudo drops TALLY_DB, so name the database:
@@ -16,6 +18,9 @@ in
   };
   users.groups.tally = { };
 
+  # alex (Syncthing) writes, the tally group reads: setgid, so each new scan takes the group
+  systemd.tmpfiles.rules = [ "d ${inbox} 2750 alex tally -" ];
+
   # Served at https://tally.home by home-dns.nix, backed up by tally-backup.nix. Actual is still the
   # budget of record
   systemd.services.tally = {
@@ -28,6 +33,8 @@ in
       TALLY_LISTEN = "127.0.0.1:5007";
       # tally 0.5.4+ answers only to loopback, the listen address and these names (421 otherwise)
       TALLY_ALLOWED_HOSTS = "tally.home";
+      # the receipt watcher; it needs RECEIPT_API_KEY from the EnvironmentFile
+      TALLY_RECEIPT_INBOX = inbox;
     };
 
     serviceConfig = {
@@ -37,8 +44,9 @@ in
       StateDirectory = "tally";
       StateDirectoryMode = "0700";
       Restart = "on-failure";
-      # the model provider settings receipt-ingest uses (RECEIPT_API_KEY, RECEIPT_BASE_URL),
-      # for grouping payees; PAYEE_MODEL picks the model. Payee names and bank text go to it
+      # the model provider settings (RECEIPT_API_KEY, RECEIPT_BASE_URL), kept from receipt-ingest, for
+      # reading receipts and grouping payees; PAYEE_MODEL picks the payee model. Scans, payee names
+      # and bank text go to it
       EnvironmentFile = "/etc/receipt-ingest/env";
 
       NoNewPrivileges = true;

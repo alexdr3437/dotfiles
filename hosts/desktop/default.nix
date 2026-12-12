@@ -23,7 +23,6 @@
     ../../modules/logitech.nix
     ../../modules/foldingathome.nix
     ../../modules/syncthing.nix
-    ../../modules/receipt-ingest.nix
     ../../modules/tally.nix
     ../../modules/tally-backup.nix
   ];
