@@ -4,6 +4,8 @@ let
   dataDir = "/var/lib/tally";
   # Syncthing (modules/syncthing.nix) puts new scans here; tally takes in Scanned Document*.pdf
   inbox = "/srv/receipts";
+  # each scan tally has read moves here, as 2026_11_15_fortinos_12800.pdf; not synced to the phone
+  processed = "/srv/receipts-processed";
 in
 {
   # The CLI. sudo drops TALLY_DB, so name the database:
@@ -18,8 +20,13 @@ in
   };
   users.groups.tally = { };
 
-  # alex (Syncthing) writes, the tally group reads: setgid, so each new scan takes the group
-  systemd.tmpfiles.rules = [ "d ${inbox} 2750 alex tally -" ];
+  # alex (Syncthing) and the tally group share both: setgid, so each new file takes the group. tally
+  # needs write on the inbox only to delete a scan it has moved, and its copies are 0644, which the
+  # 2770 folder keeps from anyone but alex and tally
+  systemd.tmpfiles.rules = [
+    "d ${inbox} 2770 alex tally -"
+    "d ${processed} 2770 alex tally -"
+  ];
 
   # Served at https://tally.home by home-dns.nix, backed up by tally-backup.nix. Actual is still the
   # budget of record
@@ -35,6 +42,7 @@ in
       TALLY_ALLOWED_HOSTS = "tally.home";
       # the receipt watcher; it needs RECEIPT_API_KEY from the EnvironmentFile
       TALLY_RECEIPT_INBOX = inbox;
+      TALLY_RECEIPT_PROCESSED = processed;
     };
 
     serviceConfig = {
@@ -53,7 +61,11 @@ in
       PrivateTmp = true;
       ProtectSystem = "strict";
       ProtectHome = true;
-      ReadWritePaths = [ dataDir ];
+      ReadWritePaths = [
+        dataDir
+        inbox
+        processed
+      ];
     };
   };
 }
