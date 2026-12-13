@@ -14,7 +14,6 @@
     ../../modules/virtualisation.nix
     ../../modules/fonts.nix
     ../../modules/apps.nix
-    ../../modules/actual-backup.nix
     ../../modules/torrents.nix
     ../../modules/tailscale.nix
     ../../modules/home-dns.nix
@@ -26,12 +25,6 @@
     ../../modules/tally.nix
     ../../modules/tally-backup.nix
   ];
-
-  # Actual Budget server: backed up by actual-backup.nix, served through home-dns.nix
-  services.actual = {
-    enable = true;
-    settings.port = 5006;
-  };
 
   boot.kernelPackages = pkgs.linuxPackages_7_3;
 

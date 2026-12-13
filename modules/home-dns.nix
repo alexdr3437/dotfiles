@@ -9,7 +9,6 @@ let
 
   services = {
     jellyfin = "localhost:8096";
-    actual = "localhost:5006";
     tally = "localhost:5007"; # modules/tally.nix
     sonarr = "localhost:8989";
     torrent = "localhost:8080";

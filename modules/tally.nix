@@ -37,8 +37,8 @@ in
     "d ${processed} 2770 alex tally -"
   ];
 
-  # Served at https://tally.home by home-dns.nix, backed up by tally-backup.nix. Actual is still the
-  # budget of record
+  # Served at https://tally.home by home-dns.nix, backed up by tally-backup.nix. It replaced Actual,
+  # whose data stays in /var/lib/private/actual
   systemd.services.tally = {
     description = "tally, the personal finance app";
     wantedBy = [ "multi-user.target" ];

@@ -43,12 +43,6 @@
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
 
-    # Actual Budget source (my fork), built in overlays.nix
-    actual-src = {
-      url = "git+ssh://git@github.com/alexdr3437/actual.git?ref=custom";
-      flake = false;
-    };
-
     # Zellij source, built in home/terminal.nix
     zellij-src = {
       url = "github:zellij-org/zellij";

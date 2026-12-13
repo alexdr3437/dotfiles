@@ -1,22 +1,5 @@
 {
   "nodes": {
-    "actual-src": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1796947189,
-        "narHash": "sha256-ipsNKLjd0NL37r1s3XtXh3zYlSYm1hch5Y9VLtS7oSc=",
-        "ref": "custom",
-        "rev": "268c5e38ebf31a09d1252403218f48bd96b7fdd5",
-        "revCount": 5070,
-        "type": "git",
-        "url": "ssh://git@github.com/alexdr3437/actual.git"
-      },
-      "original": {
-        "ref": "custom",
-        "type": "git",
-        "url": "ssh://git@github.com/alexdr3437/actual.git"
-      }
-    },
     "agenix": {
       "inputs": {
         "nixpkgs": [
@@ -892,7 +875,6 @@
     },
     "root": {
       "inputs": {
-        "actual-src": "actual-src",
         "gateway-certs": "gateway-certs",
         "ghostty": "ghostty",
         "hermes-agent": "hermes-agent",

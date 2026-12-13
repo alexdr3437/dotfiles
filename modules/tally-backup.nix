@@ -15,7 +15,15 @@ let
   '';
 in
 {
-  # The ssh host alias (actual-backup-linode) comes from actual-backup.nix.
+  programs.ssh.extraConfig = ''
+    Host actual-backup-linode
+      HostName linode
+      User restic
+      IdentityFile /home/alex/.ssh/id_ed25519
+      IdentitiesOnly yes
+      UserKnownHostsFile /home/alex/.ssh/known_hosts
+  '';
+
   # Before the first run, as root on this host:
   #   install -m 0600 /dev/null /etc/restic/tally-password && $EDITOR /etc/restic/tally-password
   services.restic.backups.tally = {
@@ -61,7 +69,6 @@ in
     checkOpts = [ "--read-data-subset=5%" ];
 
     timerConfig = {
-      # After Actual's (03:00 + up to 30 min), so the two don't share the link
       OnCalendar = "04:00";
       Persistent = true;
       RandomizedDelaySec = "30m";
