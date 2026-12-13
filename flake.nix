@@ -89,6 +89,7 @@
 
           ./hosts/desktop
           inputs.mango.nixosModules.mango
+          inputs.tally.nixosModules.receipt-mail # set up in modules/tally.nix
           home-manager.nixosModules.home-manager
 
           {

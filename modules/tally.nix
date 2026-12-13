@@ -2,12 +2,21 @@
 let
   package = inputs.tally.packages.${pkgs.stdenv.hostPlatform.system}.default;
   dataDir = "/var/lib/tally";
-  # Syncthing (modules/syncthing.nix) puts new scans here; tally takes in Scanned Document*.pdf
+  # Syncthing (modules/syncthing.nix) puts new scans here; tally takes in every .pdf, in any letter
+  # case, once it has stopped changing, except names starting with a dot
   inbox = "/srv/receipts";
   # each scan tally has read moves here, as 2026_11_15_fortinos_12800.pdf; not synced to the phone
   processed = "/srv/receipts-processed";
 in
 {
+  # Emailed receipts: every 2 hours, or on "Check Gmail" in tally, Gmail messages labelled Receipts are
+  # saved to the inbox as PDFs. It needs /etc/receipt-mail/gmail (nix/README.md in tally's repository).
+  # The module comes from tally, imported in flake.nix
+  services.receipt-mail = {
+    enable = true;
+    folder = inbox;
+  };
+
   # The CLI. sudo drops TALLY_DB, so name the database:
   #   sudo -u tally tally --db /var/lib/tally/tally.db import-actual <export.zip>
   environment.systemPackages = [ package ];
