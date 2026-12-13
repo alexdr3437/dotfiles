@@ -1,9 +1,18 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 let
   dataDir = "/var/lib/tally";
   # A consistent copy of the database, taken while tally keeps running
   snapshotDir = "/var/backup/tally";
   sqlite = "${pkgs.sqlite}/bin/sqlite3";
+  # How many bytes all the backups take on the server, for tally's Settings page. Only this job has
+  # the repository's password, so it leaves the number where tally can read it
+  storedFile = "/var/lib/tally-backup/stored-bytes";
+  writeStored = pkgs.writeShellScript "tally-backup-stored" ''
+    set -euo pipefail
+    ${pkgs.restic}/bin/restic stats --mode raw-data --json \
+      | ${pkgs.jq}/bin/jq -e .total_size > ${storedFile}.new
+    mv ${storedFile}.new ${storedFile}
+  '';
 in
 {
   # The ssh host alias (actual-backup-linode) comes from actual-backup.nix.
@@ -58,4 +67,11 @@ in
       RandomizedDelaySec = "30m";
     };
   };
+
+  systemd.services.restic-backups-tally.serviceConfig = {
+    StateDirectory = "tally-backup";
+    # Last, once the backup, prune and check are done. "-": failing here doesn't fail the backup
+    ExecStart = lib.mkAfter [ "-${writeStored}" ];
+  };
+  systemd.services.tally.environment.TALLY_BACKUP_STORED_FILE = storedFile;
 }
