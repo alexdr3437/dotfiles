@@ -1044,11 +1044,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797470312,
-        "narHash": "sha256-Uddo2frn5Ufm2ufj+fxmNQrW/8e/jJGODDQoqTEeEmQ=",
+        "lastModified": 1797470704,
+        "narHash": "sha256-0PsQvX0h7EoewbOhG5gwsmh4gtKrcUExO2YdifbdIHg=",
         "ref": "master",
-        "rev": "88adf4ea3ac9a238c71f708d860b7bbf920c9823",
-        "revCount": 193,
+        "rev": "415c7daf80244406a3f9543d5285a27594dec572",
+        "revCount": 194,
         "type": "git",
         "url": "ssh://git@github.com/alexdr3437/tally.git"
       },
