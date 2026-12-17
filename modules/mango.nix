@@ -1,8 +1,15 @@
 { pkgs, inputs, ... }:
 let
   # waybar master, for the mango/* modules; cava off because upstream's nix build of it is broken
+  # checks off: the utils test execs a bash-interactive /bin/sh that isn't in the sandbox
   waybar = inputs.waybar.packages.${pkgs.stdenv.hostPlatform.system}.waybar.overrideAttrs (old: {
-    mesonFlags = (pkgs.lib.remove "-Dcava=enabled" old.mesonFlags) ++ [ "-Dcava=disabled" ];
+    mesonFlags =
+      (pkgs.lib.subtractLists [ "-Dcava=enabled" "-Dtests=enabled" ] old.mesonFlags)
+      ++ [
+        "-Dcava=disabled"
+        "-Dtests=disabled"
+      ];
+    doCheck = false;
   });
   # patch: highlight jumps back to the first result when the query changes
   rofi = pkgs.rofi.override {
