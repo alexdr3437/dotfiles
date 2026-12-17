@@ -37,18 +37,6 @@
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
 
-    # zellij-agent (home/terminal.nix): its home-manager module, package and Neovim add-on
-    zellij-agent = {
-      url = "git+ssh://git@github.com/alexdr3437/zellij-agent.git?ref=master";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
-    };
-
-    # Zellij source, built in home/terminal.nix
-    zellij-src = {
-      url = "github:zellij-org/zellij";
-      flake = false;
-    };
-
     # Hermes agent (home/hermes.nix)
     hermes-agent = {
       url = "github:NousResearch/hermes-agent/main";

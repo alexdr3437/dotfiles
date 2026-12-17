@@ -29,17 +29,6 @@ keybinds preset="unlock-first" unlock="Ctrl g" secondary="Super" {
         bind "Super 4" { GoToTab 4; SwitchToMode "Locked"; }
         bind "Super 5" { GoToTab 5; SwitchToMode "Locked"; }
     }
-    // zellij-agent: ask about the focused pane's selection. The payload is the package path the
-    // plugin runs its scripts from; ~/.local/share/zellij-agent/package is a symlink home-manager
-    // points at the current build, so this file needs no store path.
-    shared {
-        bind "Super a" {
-            MessagePlugin "file:/home/alex/.local/share/zellij-agent/zellij-agent.wasm" {
-                name "prompt"
-                payload "/home/alex/.local/share/zellij-agent/package"
-            }
-        }
-    }
     // the preset keeps tab mode open after h / l; lock again like the old config did
     tab {
         bind "h" { GoToPreviousTab; SwitchToMode "Locked"; }
@@ -82,8 +71,6 @@ load_plugins {
     "zellij:bars" {
         role "link"
     }
-    // zellij-agent (home/terminal.nix): runs in the background so Neovim and Super a can reach it
-    "file:/home/alex/.local/share/zellij-agent/zellij-agent.wasm"
 }
 
 // Right-click menu items, per clicked target: "pane", "tab", "bar" (tab bar or status bar background)

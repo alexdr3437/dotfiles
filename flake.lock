@@ -759,35 +759,6 @@
         "type": "github"
       }
     },
-    "pyproject-build-systems_3": {
-      "inputs": {
-        "nixpkgs": [
-          "zellij-agent",
-          "nixpkgs"
-        ],
-        "pyproject-nix": [
-          "zellij-agent",
-          "pyproject-nix"
-        ],
-        "uv2nix": [
-          "zellij-agent",
-          "uv2nix"
-        ]
-      },
-      "locked": {
-        "lastModified": 1793303843,
-        "narHash": "sha256-wLiau0yOPONjWSoQNC++uirtJqx2D4hGAWSKU0TfKGc=",
-        "owner": "pyproject-nix",
-        "repo": "build-system-pkgs",
-        "rev": "6171a3484937e14cdf2316ed9a60f1c27b6cb71e",
-        "type": "github"
-      },
-      "original": {
-        "owner": "pyproject-nix",
-        "repo": "build-system-pkgs",
-        "type": "github"
-      }
-    },
     "pyproject-nix": {
       "inputs": {
         "nixpkgs": [
@@ -852,27 +823,6 @@
         "type": "github"
       }
     },
-    "pyproject-nix_4": {
-      "inputs": {
-        "nixpkgs": [
-          "zellij-agent",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1793240426,
-        "narHash": "sha256-NPWgb6H4arnWyTKvYIys5U0xqd5QY74Z+lyTJA+7XGY=",
-        "owner": "pyproject-nix",
-        "repo": "pyproject.nix",
-        "rev": "bf7d4b1d6de61db02fd4e748395634f03006e5de",
-        "type": "github"
-      },
-      "original": {
-        "owner": "pyproject-nix",
-        "repo": "pyproject.nix",
-        "type": "github"
-      }
-    },
     "root": {
       "inputs": {
         "gateway-certs": "gateway-certs",
@@ -889,9 +839,7 @@
         "nixvim": "nixvim",
         "tally": "tally",
         "tires-firmware": "tires-firmware",
-        "waybar": "waybar",
-        "zellij-agent": "zellij-agent",
-        "zellij-src": "zellij-src"
+        "waybar": "waybar"
       }
     },
     "rust-overlay": {
@@ -907,27 +855,6 @@
         "owner": "oxalica",
         "repo": "rust-overlay",
         "rev": "afcefd09c71e63663a46e4ce5e09968584f2c709",
-        "type": "github"
-      },
-      "original": {
-        "owner": "oxalica",
-        "repo": "rust-overlay",
-        "type": "github"
-      }
-    },
-    "rust-overlay_2": {
-      "inputs": {
-        "nixpkgs": [
-          "zellij-agent",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1793523538,
-        "narHash": "sha256-vHPjEGxtV+StSLW9DJpa3c3gt0UD0s1q4nC98AZ0N0c=",
-        "owner": "oxalica",
-        "repo": "rust-overlay",
-        "rev": "c85ccd343087c57da6021cafa1647142ad03e32e",
         "type": "github"
       },
       "original": {
@@ -1156,31 +1083,6 @@
         "type": "github"
       }
     },
-    "uv2nix_3": {
-      "inputs": {
-        "nixpkgs": [
-          "zellij-agent",
-          "nixpkgs"
-        ],
-        "pyproject-nix": [
-          "zellij-agent",
-          "pyproject-nix"
-        ]
-      },
-      "locked": {
-        "lastModified": 1793272761,
-        "narHash": "sha256-3CE1CEwprYlHRlRVkXDkhqec0jjF9Cti7tdk8vVDsCM=",
-        "owner": "pyproject-nix",
-        "repo": "uv2nix",
-        "rev": "c361746c7d630d98b972378290547c8d35542a7a",
-        "type": "github"
-      },
-      "original": {
-        "owner": "pyproject-nix",
-        "repo": "uv2nix",
-        "type": "github"
-      }
-    },
     "waybar": {
       "inputs": {
         "flake-compat": "flake-compat_2",
@@ -1224,47 +1126,6 @@
       "original": {
         "owner": "adisbladis",
         "repo": "west2nix",
-        "type": "github"
-      }
-    },
-    "zellij-agent": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs-unstable"
-        ],
-        "pyproject-build-systems": "pyproject-build-systems_3",
-        "pyproject-nix": "pyproject-nix_4",
-        "rust-overlay": "rust-overlay_2",
-        "uv2nix": "uv2nix_3"
-      },
-      "locked": {
-        "lastModified": 1793627828,
-        "narHash": "sha256-lMax3Rw37Qqat1bYCbC1+1qmrJlmfopED+IrWbDoC/k=",
-        "ref": "master",
-        "rev": "73708dc627bd512117c046186945314bb42e75cb",
-        "revCount": 6,
-        "type": "git",
-        "url": "ssh://git@github.com/alexdr3437/zellij-agent.git"
-      },
-      "original": {
-        "ref": "master",
-        "type": "git",
-        "url": "ssh://git@github.com/alexdr3437/zellij-agent.git"
-      }
-    },
-    "zellij-src": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1795021453,
-        "narHash": "sha256-xl0BAdAp6vPBPA/y7zC1eui4ZKBRyfOfLuCC2q+uSwk=",
-        "owner": "zellij-org",
-        "repo": "zellij",
-        "rev": "8b3847baf1595df09103b54b762314e5674164cc",
-        "type": "github"
-      },
-      "original": {
-        "owner": "zellij-org",
-        "repo": "zellij",
         "type": "github"
       }
     },
