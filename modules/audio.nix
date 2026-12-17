@@ -7,12 +7,13 @@
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
-    jack.enable = true;
   };
 
   environment.systemPackages = with pkgs; [
     pulseaudio
     pavucontrol
     portaudio
+    # pw-jack wrapper, for JACK apps
+    pipewire.jack
   ];
 }

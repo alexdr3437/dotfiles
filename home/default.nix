@@ -29,7 +29,7 @@
     firefox
     brave
     zathura
-    libreoffice-fresh
+    libreoffice
     vlc
     proton-vpn
     proton-vpn-cli

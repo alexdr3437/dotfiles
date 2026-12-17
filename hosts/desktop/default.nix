@@ -72,8 +72,11 @@
   nixpkgs.config.allowUnfree = true;
   nixpkgs.config.segger-jlink.acceptLicense = true;
 
+  # one list per host: nixpkgs.config doesn't merge lists across modules
   nixpkgs.config.permittedInsecurePackages = [
-    "segger-jlink-qt4-874"
+    "segger-jlink-qt4-970"
+    # zotero 10 needs EOL firefox esr 140; drop once zotero 11 lands
+    "firefox-esr-140-bin-unwrapped-140.17.0esr"
   ];
 
   # shell
