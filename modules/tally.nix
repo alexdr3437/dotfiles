@@ -44,6 +44,11 @@ in
     wantedBy = [ "multi-user.target" ];
     after = [ "network.target" ];
 
+    # tally 0.13.14+ reads receipts with the Claude CLI first (claude -p, unfree: allowUnfree is set
+    # in hosts/desktop), on the subscription token CLAUDE_CODE_OAUTH_TOKEN from the EnvironmentFile,
+    # with ${dataDir}/claude as its home; without the token it falls back to RECEIPT_MODEL
+    path = [ pkgs.claude-code ];
+
     environment = {
       TALLY_DB = "${dataDir}/tally.db";
       TALLY_LISTEN = "127.0.0.1:5007";
