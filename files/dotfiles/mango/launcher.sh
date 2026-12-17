@@ -77,7 +77,7 @@ bump() {   # usage count for id
 pick() {
   idx=$(rows | rofi -dmenu -i -matching fuzzy -sort -sorting-method fzf -show-icons -p "󰀻" -format i \
           -display-columns 1 -display-column-separator "$tab" \
-          -kb-accept-alt "" -kb-custom-1 "Shift+Return" -kb-custom-2 "Control+t" \
+          -kb-accept-alt "" -kb-custom-1 "Shift+Return" -kb-custom-2 "Control+t" -kb-transpose-chars "" \
           -theme "$dir/rofi.rasi")
   rc=$?
   case "$rc" in 0|10|11) ;; *) exit 0 ;; esac
