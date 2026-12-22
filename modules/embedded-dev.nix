@@ -26,6 +26,7 @@
     inputs.marc.packages.${pkgs.stdenv.hostPlatform.system}.default
     wl-clipboard
 	wireshark
+	doctl
   ];
 
   services.udev.extraRules = ''
