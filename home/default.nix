@@ -2,6 +2,7 @@
 {
   imports = [
     inputs.nixvim.homeModules.nixvim
+    inputs.rex.homeModules.default
     ./hermes.nix
     ./mango.nix
     ./terminal.nix
@@ -51,6 +52,11 @@
     "/home/alex/.cargo/bin"
     "/home/alex/.local/bin"
   ];
+
+  programs.rex = {
+    enable = true;
+    sshGuard = false; # ~/.ssh/config is hand-managed
+  };
 
   # Let Home Manager install and manage itself.
   programs.home-manager.enable = true;
