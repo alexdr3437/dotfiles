@@ -1,7 +1,7 @@
 { lib, pkgs, ... }:
 let
   dataDir = "/var/lib/tally";
-  # A consistent copy of the database, taken while tally keeps running
+  # Consistent copies of the databases, taken while tally keeps running
   snapshotDir = "/var/backup/tally";
   sqlite = "${pkgs.sqlite}/bin/sqlite3";
   # How many bytes all the backups take on the server, for tally's Settings page. Only this job has
@@ -31,9 +31,9 @@ in
     repository = "sftp:actual-backup-linode:/srv/restic/tally";
     passwordFile = "/etc/restic/tally-password";
 
-    # The snapshot, and the receipt PDFs beside the live database (receipts/<hash>.pdf
-    # never change once written, so copying them live is safe). The live database and
-    # its WAL files are left out: copying them mid-write can give a broken copy.
+    # The snapshots, and the receipt PDFs beside the live databases (receipts/<hash>.pdf
+    # never change once written, so copying them live is safe). The live databases and
+    # their WAL files are left out: copying them mid-write can give a broken copy.
     paths = [
       snapshotDir
       dataDir
@@ -42,21 +42,30 @@ in
       "${dataDir}/tally.db"
       "${dataDir}/tally.db-wal"
       "${dataDir}/tally.db-shm"
+      "${dataDir}/health.db"
+      "${dataDir}/health.db-wal"
+      "${dataDir}/health.db-shm"
     ];
 
-    # SQLite's online backup, then a check that the copy reads back whole
+    # SQLite's online backup, then a check that the copy reads back whole. health.db is the copy of
+    # Apple Health (tally 0.20.0+), which tally makes when it is first needed
     backupPrepareCommand = ''
       set -eu
       install -d -m 0700 ${snapshotDir}
-      rm -f ${snapshotDir}/tally.db
-      ${sqlite} ${dataDir}/tally.db ".backup '${snapshotDir}/tally.db'"
-      result=$(${sqlite} ${snapshotDir}/tally.db "PRAGMA integrity_check")
-      if [ "$result" != "ok" ]; then
-        echo "tally backup: the snapshot failed its integrity check: $result" >&2
-        exit 1
-      fi
+      for db in tally health; do
+        rm -f ${snapshotDir}/$db.db
+        if [ "$db" = health ] && [ ! -e ${dataDir}/health.db ]; then
+          continue
+        fi
+        ${sqlite} ${dataDir}/$db.db ".backup '${snapshotDir}/$db.db'"
+        result=$(${sqlite} ${snapshotDir}/$db.db "PRAGMA integrity_check")
+        if [ "$result" != "ok" ]; then
+          echo "tally backup: the snapshot of $db.db failed its integrity check: $result" >&2
+          exit 1
+        fi
+      done
     '';
-    backupCleanupCommand = "rm -f ${snapshotDir}/tally.db";
+    backupCleanupCommand = "rm -f ${snapshotDir}/tally.db ${snapshotDir}/health.db";
 
     extraBackupArgs = [ "--tag tally" ];
 
